@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 環境変数（トークンを絶対にコミットしない）
+.env
+
+# ローカル成果物・ログ
+eval_logs/
+cron.log
+
+# エディタ・OS・各種ツール
+.DS_Store
+.opencode/
+.claude/
+CLAUDE.md

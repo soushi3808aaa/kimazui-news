@@ -1,0 +1,39 @@
+name: Daily News Checker
+
+on:
+  schedule:
+    # 毎日 日本時間 18:00 (UTC 09:00) に実行
+    - cron: '0 9 * * *'
+  workflow_dispatch: # 手動実行用ボタンも有効化
+
+jobs:
+  run-checker:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.9'
+        cache: 'pip'
+        
+    - name: Install dependencies
+      run: pip install -r requirements.txt
+      
+    - name: Run checker
+      env:
+        TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      run: python checker.py
+      
+    - name: Commit changes
+      uses: stefanzweifel/git-auto-commit-action@v5
+      with:
+        commit_message: "docs: update keywords and history [skip ci]"
+        file_pattern: 'keywords.json history.json'

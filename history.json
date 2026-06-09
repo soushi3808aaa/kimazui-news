@@ -1,0 +1,19 @@
+{
+  "sent_titles": [
+    {
+      "hash": "07eea7fe882c3a3ead79062bf3d819d269440cb8bfb7149a1b315b63a74f489c",
+      "date": "2026-06-09",
+      "title": "テストニュース1",
+      "level": "DANGER",
+      "reason": "危険キーワード検出"
+    },
+    {
+      "hash": "21f83d258d75420ab043184705e390ab8eee121eee45db56e3f83157fdf87347",
+      "date": "2026-06-09",
+      "title": "ユニークなテストニュース",
+      "level": "DANGER",
+      "reason": "テスト"
+    }
+  ],
+  "test": "value"
+}
